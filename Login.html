@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+ 
+    <form id="loginForm">
+        <div>
+            <label>Username:</label>
+            <input type="text" id="username" required>
+        </div>
+        <br>
+ 
+        <div>
+            <label>Password:</label>
+            <input type="password" id="password" required>
+        </div>
+ 
+        <br>
+        <button type="submit" id="loginbtn">Login</button>
+    </form>
+ 
+    <p id="message"></p>
+    <p id="attemptsDisplay">Attempts left: 3</p>
+ 
+    <script>
+        const VALID_USERNAME = "Aldriana";
+        const VALID_PASSWORD = "123";
+ 
+        let attemptsLeft = 3;
+ 
+        const loginForm = document.getElementById("loginForm");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+        const loginbtn = document.getElementById("loginbtn");
+        const message = document.getElementById("message");
+        const attemptsDisplay = document.getElementById("attemptsDisplay");
+ 
+        loginForm.addEventListener("submit", function(event) {
+ 
+            event.preventDefault();
+ 
+            if (attemptsLeft <= 0) return;
+ 
+            const enteredUser = usernameInput.value;
+            const enteredPass = passwordInput.value;
+ 
+            if (enteredUser === VALID_USERNAME && enteredPass === VALID_PASSWORD) {
+ 
+                message.textContent = "Login Successful!";
+                message.style.color = "green";
+ 
+            } else {
+ 
+                attemptsLeft--;
+ 
+                if (attemptsLeft > 0) {
+                    message.textContent = "Invalid Credentials";
+                    message.style.color = "red";
+                } else {
+                    message.textContent = "Invalid credentials. Maximum login attempts reached.";
+                    message.style.color = "red";
+ 
+                    loginbtn.disabled = true;
+                    usernameInput.disabled = true;
+                    passwordInput.disabled = true;
+                }
+            }
+ 
+            attemptsDisplay.textContent = `Attempts left: ${attemptsLeft}`;
+ 
+        });
+    </script>
+ 
+</body>
+</html>
